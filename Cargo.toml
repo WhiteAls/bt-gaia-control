@@ -1,0 +1,55 @@
+[package]
+name = "bt-gaia-control"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+description = "Windows BLE GAIA v2 controller for Bluetooth headphones (Sennheiser HD 458BT/450BT)"
+repository = "https://github.com/WhiteAls/bt-gaia-control"
+readme = "README.md"
+
+[dependencies]
+eframe = { version = "=0.38.0", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "links",
+] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rust-i18n = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tray-icon = { version = "0.27", default-features = false }
+windows-future = "0.101"
+windows = { version = "0.101", features = [
+    "Devices_Bluetooth_Advertisement",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Enumeration",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_WinRT",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+egui_kittest = "=0.38.0"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
