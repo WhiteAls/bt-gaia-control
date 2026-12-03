@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+
+name: Bug report
+description: Report a bug or compatibility issue with a GAIA v2 headset
+labels: ["bug"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Headphone model
+      placeholder: "e.g. Sennheiser HD 458BT / HD 450BT"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      placeholder: "e.g. v5.8.0 (shown in the app header)"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "e.g. Windows 10 22H2 / Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Event log (GAIA Console -> Copy)
+      description: Paste relevant lines from the GAIA Console Event log.
+      render: text
+    validations:
+      required: false
