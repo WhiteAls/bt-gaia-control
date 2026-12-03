@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: MIT -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>BT GAIA Control</title>
+  <rect x="8" y="8" width="240" height="240" rx="60" fill="#141D24"/>
+  <!-- Headband arch -->
+  <path d="M 58 136 A 70 70 0 0 1 198 136" fill="none" stroke="#2DE0D2" stroke-width="24" stroke-linecap="round"/>
+  <!-- Earcups -->
+  <rect x="40" y="122" width="42" height="78" rx="18" fill="#2DE0D2"/>
+  <rect x="174" y="122" width="42" height="78" rx="18" fill="#2DE0D2"/>
+  <!-- Center acoustic dot -->
+  <circle cx="128" cy="160" r="18" fill="#F2FAFA"/>
+</svg>
