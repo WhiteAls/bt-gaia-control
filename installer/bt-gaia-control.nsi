@@ -4,7 +4,7 @@ Unicode True
 !include "MUI2.nsh"
 
 !ifndef APP_VERSION
-  !define APP_VERSION "0.1.0"
+  !error "APP_VERSION is required (pass /DAPP_VERSION=x.y.z or run via just installer)"
 !endif
 
 !define APP_NAME "BT GAIA Control"

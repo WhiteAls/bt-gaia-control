@@ -42,7 +42,7 @@ just check             # format check, debug + release clippy, and all tests
 just build             # build target\release\bt-gaia-control.exe
 just run               # build and launch the release app
 just demo              # launch debug build offline with mocked telemetry
-just package 0.1.0     # build portable exe, NSIS installer, and SHA256SUMS into dist/
+just package           # build portable exe, NSIS installer, and SHA256SUMS into dist/
 ```
 
 ## User Data

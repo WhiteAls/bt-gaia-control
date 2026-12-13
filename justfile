@@ -2,6 +2,9 @@
 
 set windows-shell := ["powershell.exe", "-NoProfile", "-Command"]
 
+# Release version comes from git tags; override via `just installer <ver>`.
+default_version := `$v = (git describe --tags --always --dirty 2>$null); if ($v) { $v.Trim().TrimStart("v") } else { "0.0.0-dev" }`
+
 default:
     @just --list
 
@@ -35,8 +38,8 @@ msrv-check:
 check: fmt-check lint test
 
 # Build optimized Windows release binary
-build:
-    cargo build --release --locked
+build version=default_version:
+    $env:APP_VERSION = "{{version}}"; cargo build --release --locked
 
 # Launch the release app
 run:
@@ -80,7 +83,7 @@ _ensure-nsis:
     }
 
 # Build Windows NSIS installer into dist/ (auto-installs NSIS if missing)
-installer version="0.1.0": _ensure-nsis build
+installer version=default_version: _ensure-nsis (build version)
     $ErrorActionPreference = "Stop"; \
     if (-not (Test-Path dist)) { New-Item -ItemType Directory dist | Out-Null }; \
     $c = Get-Command makensis -ErrorAction SilentlyContinue; \
@@ -99,7 +102,7 @@ installer version="0.1.0": _ensure-nsis build
 # child Windows PowerShell 5.1 processes, breaking Microsoft.PowerShell.Utility.
 
 # Package portable exe, NSIS installer, and SHA256SUMS into dist/
-package version="0.1.0": (installer version)
+package version=default_version: (installer version)
     Copy-Item "target\release\bt-gaia-control.exe" \
         "dist\bt-gaia-control-{{version}}-windows-x64.exe"
     $ErrorActionPreference = "Stop"; \

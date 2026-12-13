@@ -6,7 +6,7 @@ use eframe::egui;
 use std::path::Path;
 
 const REPO_URL: &str = env!("CARGO_PKG_REPOSITORY");
-const VERSION: &str = env!("CARGO_PKG_VERSION");
+const VERSION: &str = env!("APP_VERSION");
 
 fn open_folder(dir: &Path) {
     let _ = std::fs::create_dir_all(dir);

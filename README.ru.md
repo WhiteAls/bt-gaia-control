@@ -42,7 +42,7 @@ just check             # проверить формат, clippy (debug и relea
 just build             # собрать target\release\bt-gaia-control.exe
 just run               # собрать и запустить релизную версию
 just demo              # запустить отладочную сборку без наушников
-just package 0.1.0     # собрать exe, установщик NSIS и SHA256SUMS в dist/
+just package           # собрать exe, установщик NSIS и SHA256SUMS в dist/
 ```
 
 ## Где хранятся настройки

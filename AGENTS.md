@@ -19,8 +19,8 @@ just test                      # run all unit and egui_kittest UI tests
 cargo test <test_name>         # run a single test (e.g. cargo test live_eq_vector)
 just demo                      # launch debug build offline with mocked headphones
 just build                     # build optimized release binary (target/release/bt-gaia-control.exe)
-just installer 0.1.0           # build NSIS installer into dist/ (auto-installs NSIS if missing)
-just package 0.1.0             # build portable exe, NSIS installer, and SHA256SUMS into dist/
+just installer                 # build NSIS installer into dist/ (auto-installs NSIS if missing)
+just package                   # build portable exe, NSIS installer, and SHA256SUMS into dist/
 ```
 
 ## Architecture
@@ -37,6 +37,7 @@ just package 0.1.0             # build portable exe, NSIS installer, and SHA256S
 - **Localization (`locales/*.json`, `src/i18n.rs`):** Powered by `rust-i18n` (`i18n!("locales", fallback = "en")` in `src/main.rs`). Adding a new language requires only adding `locales/<code>.json` with `locale.badge` and `locale.name`. `all_locale_files_match_english_key_set` enforces identical key sets and non-empty values across every locale file.
 - **Persistence & single instance (`src/presets.rs`, `src/settings.rs`, `src/instance.rs`):** Custom EQ presets and UI settings save atomically via `settings::save_json` under `%APPDATA%\bt-gaia-control\`. Release builds enforce a single instance via `Local\bt-gaia-control-single-instance` mutex and restore the existing window on relaunch.
 - **UI invariants (`src/app/theme.rs`, `src/app/tabs/`):** Tabs use custom fixed-size allocation so hover highlights without shifting layout; toggle controls use framed `theme::choice_chip` instead of borderless `selectable_label`. Dropdown menus use `theme::dropdown_menu` because `egui`'s default `menu_style` resets `button_padding` to `2×0`. Console quick-button output (`console_note`) stays isolated to the Console tab and ignores background 15 s telemetry polls.
+- **Git-tag versioning (`Cargo.toml`, `build.rs`, `justfile`):** `Cargo.toml` stays at `0.0.0`; `build.rs` and `justfile` derive `APP_VERSION` from the `APP_VERSION` env var or `git describe --tags --always --dirty` and propagate it to About, Windows PE version info, and NSIS (`/DAPP_VERSION`).
 - **NSIS packaging (`installer/bt-gaia-control.nsi`):** Both install and uninstall stop any running `bt-gaia-control.exe` tray process before replacing or deleting files.
 
 ## Repo Conventions
