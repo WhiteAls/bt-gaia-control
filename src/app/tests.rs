@@ -7,6 +7,7 @@ use super::*;
 fn harness(lang: &str) -> Harness<'static, App> {
     Harness::builder()
         .with_size(vec2(850.0, 800.0))
+        .with_context_setup(theme::configure)
         .build_ui_state(
             |ui, app: &mut App| app.draw(ui),
             App::demo_with_lang(Lang::from_code(lang)),

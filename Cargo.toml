@@ -9,10 +9,11 @@ repository = "https://github.com/WhiteAls/bt-gaia-control"
 readme = "README.md"
 
 [dependencies]
+# System fonts (Segoe UI / Consolas) are loaded in src/app/theme.rs; omit
+# default_fonts to keep 1.35 MiB of unused embedded TTFs out of the binary.
 eframe = { version = "=0.38.0", default-features = false, features = [
     "accesskit",
     "clipboard",
-    "default_fonts",
     "glow",
     "links",
 ] }
