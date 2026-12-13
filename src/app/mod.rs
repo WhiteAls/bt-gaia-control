@@ -44,6 +44,7 @@ pub struct App {
     rx: Option<Receiver<BleEvent>>,
     tray: Option<Tray>,
     last_tray_tooltip: String,
+    trimmed_while_hidden: bool,
     exit: bool,
     settings: Settings,
     settings_path: Option<PathBuf>,
@@ -517,7 +518,19 @@ impl eframe::App for App {
             && ctx.input(|i| i.viewport().close_requested())
         {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            // ViewportInfo::visible() only inspects minimized/occluded, not
+            // Visible(false); minimizing before hiding lets eframe skip GL
+            // frames in tray and triggers working-set trimming on the next tick.
+            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
             ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+            ctx.request_repaint_after(std::time::Duration::from_millis(200));
+        }
+        let hidden = ctx.input(|i| i.viewport().visible()) == Some(false);
+        if hidden && !self.trimmed_while_hidden {
+            crate::instance::trim_working_set();
+            self.trimmed_while_hidden = true;
+        } else if !hidden {
+            self.trimmed_while_hidden = false;
         }
     }
 

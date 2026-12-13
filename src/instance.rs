@@ -3,7 +3,9 @@
 use windows::Win32::Foundation::{
     CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, HANDLE,
 };
-use windows::Win32::System::Threading::CreateMutexW;
+use windows::Win32::System::Threading::{
+    CreateMutexW, GetCurrentProcess, SetProcessWorkingSetSize,
+};
 use windows::Win32::UI::WindowsAndMessaging::{
     FindWindowW, SW_RESTORE, SW_SHOW, SetForegroundWindow, ShowWindow,
 };
@@ -40,5 +42,13 @@ impl Drop for SingleInstance {
         unsafe {
             let _ = CloseHandle(self.0);
         }
+    }
+}
+
+// eframe keeps its OpenGL context alive while hidden; trimming the working set
+// releases idle UI and driver pages back to Windows while the app sits in tray.
+pub fn trim_working_set() {
+    unsafe {
+        let _ = SetProcessWorkingSetSize(GetCurrentProcess(), usize::MAX, usize::MAX);
     }
 }
